@@ -65,3 +65,18 @@ add a `signingConfigs` block to `android/app/build.gradle`, then run `assembleRe
 Most of the feel lives in the constants at the top of `web/game.js`:
 `SPEED0`, `SPEED_MAX`, `GRAV`, `JUMP_V`, `SLIDE_T`, `LANE_W`, `BLOCK_H`.
 Obstacle mix is in `pickType()`, pacing in `spawnRow()`.
+
+## Getting this onto GitHub
+
+If the project is not on GitHub yet:
+
+```bash
+cd endless-runner
+git init -b main
+git add -A
+git commit -m "Temple Rails"
+gh repo create endless-runner --public --source=. --remote=origin --push
+```
+
+The **Build APK** workflow runs on that first push; the APK appears under
+Actions → Build APK → the run → Artifacts.

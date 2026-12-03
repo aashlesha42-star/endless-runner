@@ -33,9 +33,7 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install platform and build tools
-        run: |
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+        run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Make gradlew executable
         run: chmod +x android/gradlew
@@ -44,15 +42,15 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Show APK details
+      - name: Collect APK
         run: |
-          ls -lh android/app/build/outputs/apk/debug/
-          echo "APK size: $(du -h android/app/build/outputs/apk/debug/app-debug.apk | cut -f1)"
+          cp android/app/build/outputs/apk/debug/app-debug.apk temple-rails-debug.apk
+          ls -lh temple-rails-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: temple-rails-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: temple-rails-debug.apk
           if-no-files-found: error
           retention-days: 90
