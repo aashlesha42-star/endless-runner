@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # needed to publish the release
 
 jobs:
   apk:
@@ -61,3 +61,20 @@ jobs:
           path: temple-rails-debug.apk
           if-no-files-found: error
           retention-days: 90
+
+      # Rolling release: the download link on the repo front page always
+      # serves the newest APK, with no unzipping needed.
+      - name: Publish rolling release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create latest temple-rails-debug.apk \
+            --title "Temple Rails - latest build" \
+            --notes "Debug build from commit ${GITHUB_SHA:0:7}.
+
+          **Install:** download \`temple-rails-debug.apk\` below, tap it on the phone, and allow
+          \"install unknown apps\" when Android asks.
+
+          Debug-signed, so it installs on any Android 6.0+ phone but cannot go on the Play Store."

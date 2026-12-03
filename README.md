@@ -8,9 +8,9 @@ through a thin WebView shell, so the same code runs in a browser and in the APK.
 
 ## Play
 
-- **APK**: download `temple-rails-debug-apk` from the latest run of the **Build APK** workflow
-  (Actions → Build APK → newest run → Artifacts), then install it on an Android phone.
-  You may need to allow "install from unknown sources".
+- **APK — one click**: **[Download the latest build](https://github.com/aashlesha42-star/endless-runner/releases/latest/download/temple-rails-debug.apk)**
+  (a debug-signed APK, Android 6.0+). Tap it on the phone and allow "install unknown apps".
+  That link is stable: it always serves the newest build, and it is refreshed on every push to `main`.
 - **Browser**: open `web/index.html` — the whole game is three files, so a double click is enough.
 
 ## Controls
