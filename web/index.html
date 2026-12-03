@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b2b3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Temple Rails — Endless Runner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ================= HUD ================= -->
+<div class="hud" id="hud">
+  <div class="stat">
+    <span class="val" id="hudScore">0</span>
+    <span class="lbl">Score</span>
+  </div>
+  <div class="stat right">
+    <span class="val gold" id="hudCoins">0</span>
+    <span class="lbl">Coins</span>
+  </div>
+</div>
+
+<div class="topbar" id="topbar">
+  <button class="icon-btn" id="btnSound" aria-label="Toggle sound">&#9834;</button>
+  <button class="icon-btn" id="btnPause" aria-label="Pause">&#10073;&#10073;</button>
+</div>
+
+<!-- ================= START ================= -->
+<div class="screen" id="startScreen">
+  <div class="panel">
+    <p class="kicker">Endless Runner</p>
+    <h1>TEMPLE<br>RAILS</h1>
+    <p class="sub">Run the lost rail line of the jungle temple. Dodge statues, leap the crates, slide under the beams, and grab every coin.</p>
+    <button class="btn" id="btnPlay">PLAY</button>
+    <div class="keys">
+      <span><b>Swipe</b> left / right to change lane</span>
+      <span><b>Swipe up</b> to jump &nbsp;·&nbsp; <b>Swipe down</b> to slide</span>
+      <span class="dim">Desktop: arrow keys or WASD</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAUSE ================= -->
+<div class="screen hidden" id="pauseScreen">
+  <div class="panel small">
+    <h2>PAUSED</h2>
+    <button class="btn" id="btnResume">RESUME</button>
+    <button class="btn ghost" id="btnQuit">QUIT</button>
+  </div>
+</div>
+
+<!-- ================= GAME OVER ================= -->
+<div class="screen hidden" id="overScreen">
+  <div class="panel">
+    <p class="kicker" id="overKicker">Run ended</p>
+    <h2 class="big" id="overScore">0</h2>
+    <div class="row">
+      <div class="cell"><span id="overCoins">0</span><small>Coins</small></div>
+      <div class="cell"><span id="overDist">0</span><small>Metres</small></div>
+      <div class="cell"><span id="overBest">0</span><small>Best</small></div>
+    </div>
+    <p class="newbest hidden" id="newBest">NEW BEST!</p>
+    <button class="btn" id="btnAgain">RUN AGAIN</button>
+    <button class="btn ghost" id="btnHome">MENU</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+*.apk
+*.aab
+*.keystore
+
+# generated: the web game is copied here at build time
+android/app/src/main/assets/web/
+
+# OS noise
+.DS_Store
+Thumbs.db

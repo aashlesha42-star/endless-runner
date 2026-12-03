@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.aashlesha.endlessrunner'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.aashlesha.endlessrunner"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+/**
+ * The game lives once, in /web, and is copied into the APK assets on every build.
+ * Edit the HTML5 game in /web — never the generated assets folder.
+ */
+tasks.register('syncWebAssets', Copy) {
+    from rootProject.file('../web')
+    into layout.projectDirectory.dir('src/main/assets/web')
+}
+
+tasks.named('preBuild').configure {
+    dependsOn 'syncWebAssets'
+}
